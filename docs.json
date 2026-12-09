@@ -10,17 +10,17 @@
   "favicon": "/favicon.svg",
   "colors": {
     "primary": "#0A6240",
-    "light": "#00FF88",
+    "light": "#6EE7B0",
     "dark": "#0A6240"
   },
   "appearance": {
-    "default": "light",
+    "default": "system",
     "strict": false
   },
   "background": {
     "color": {
       "light": "#F4F5F1",
-      "dark": "#0C1410"
+      "dark": "#18241D"
     }
   },
   "fonts": {

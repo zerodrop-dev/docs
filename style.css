@@ -4,13 +4,15 @@
    every .css file in this repository to every page.
 
    The colours are zerodrop.dev's: ground #F4F5F1, ink #0C1410, text #2B3530,
-   green #00FF88, pine #0A6240; and for the dark mode, the colours of its dark
-   panels: ink as the ground, #18241D for surfaces, #EEF4EF and #9FB2A7 for
-   text. If Mintlify changes its page structure and a rule here stops matching,
-   the page falls back to the theme's own look with docs.json's colours. */
+   green #00FF88, pine #0A6240; and for the dark mode, those of its night mode:
+   ground #18241D, #223128 for the surfaces on it, #EEF4EF, #D0DAD3 and #9FB2A7
+   for text, #6EE7B0 for links. Code panels are ink in both. If Mintlify
+   changes its page structure and a rule here stops matching, the page falls
+   back to the theme's own look with docs.json's colours. */
 
 /* The colours the rules below use, for the light mode and for the dark one.
-   Mintlify puts the class "dark" on <html> when the reader switches. */
+   Mintlify puts the class "dark" on <html> in the dark mode. --zd-panel, the
+   colour of a code panel, is the same in both. */
 :root {
   --zd-ink: #0c1410;
   --zd-text: #2b3530;
@@ -21,10 +23,17 @@
 
 html.dark {
   --zd-ink: #eef4ef;
-  --zd-text: #d3ddd6;
+  --zd-text: #d0dad3;
   --zd-quiet: #9fb2a7;
-  --zd-field: #18241d;
-  --zd-panel: #18241d;
+  --zd-field: #223128;
+}
+
+/* docs.json's colors.light is the dark mode's accent, the site's night green.
+   The theme also uses it in the light mode, on the example panels, which are
+   dark in both: the chosen tab, and their controls under the pointer. There
+   it stays the site's own green. */
+html:not(.dark) {
+  --primary-light: 0 255 136;
 }
 
 /* Typefaces, served from this repository (fonts/), so a reader's browser
@@ -116,9 +125,9 @@ html:root {
   background: var(--zd-field);
 }
 
-/* Code: an ink panel, and in the dark mode a panel a step lighter than the
-   ground. The theme sets its own near-black on the element itself, which only
-   !important can replace; in the dark mode it reads that colour from the
+/* Code: an ink panel in both modes; in the dark one it's the deepest thing on
+   the page. The theme sets its own near-black on the element itself, which
+   only !important can replace; in the dark mode it reads that colour from the
    variable, so the variable is set too. */
 
 [data-component-part="code-block-root"] {
@@ -181,8 +190,8 @@ html:not(.dark) [aria-label="API playground"] .prose {
   color: var(--zd-quiet);
 }
 
-/* Cards: white on the ground, without an outline; in the dark mode, the
-   panel colour */
+/* Cards: white on the ground, without an outline; in the dark mode, a step
+   lighter than the ground */
 
 .card {
   border-color: transparent;
@@ -190,7 +199,7 @@ html:not(.dark) [aria-label="API playground"] .prose {
 }
 
 html.dark .card {
-  background-color: var(--zd-panel);
+  background-color: var(--zd-field);
 }
 
 /* Quiet text, set so it reads on the ground colour at 4.5:1 or better in both
