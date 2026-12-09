@@ -1,49 +1,57 @@
 {
-  "$schema": "https://mintlify.com/schema.json",
+  "$schema": "https://mintlify.com/docs.json",
   "name": "ZeroDrop",
   "theme": "mint",
   "logo": {
+    "light": "/logo/light.svg",
     "dark": "/logo/dark.svg",
-    "light": "/logo/light.svg"
+    "href": "https://zerodrop.dev"
   },
   "favicon": "/favicon.svg",
   "colors": {
-    "primary": "#00ff88",
-    "light": "#00ff88",
-    "dark": "#00cc6a"
+    "primary": "#0A6240",
+    "light": "#00FF88",
+    "dark": "#0A6240"
   },
-  "topbarLinks": [
-    {
-      "name": "zerodrop.dev",
-      "url": "https://zerodrop.dev"
-    }
-  ],
-  "topbarCtaButton": {
-    "name": "Get Started Free",
-    "url": "https://zerodrop.dev"
+  "appearance": {
+    "default": "light",
+    "strict": false
   },
-  "anchors": [
-    {
-      "name": "GitHub",
-      "icon": "github",
-      "url": "https://github.com/zerodrop-dev"
-    },
-    {
-      "name": "npm",
-      "icon": "npm",
-      "url": "https://npmjs.com/package/zerodrop-client"
-    },
-    {
-      "name": "PyPI",
-      "icon": "python",
-      "url": "https://pypi.org/project/zerodrop/"
-    },
-    {
-      "name": "Status",
-      "icon": "signal",
-      "url": "https://zerodrop.instatus.com"
+  "background": {
+    "color": {
+      "light": "#F4F5F1",
+      "dark": "#0C1410"
     }
-  ],
+  },
+  "fonts": {
+    "family": "Instrument Sans",
+    "source": "/fonts/InstrumentSans-latin.woff2",
+    "format": "woff2"
+  },
+  "styling": {
+    "codeblocks": "dark"
+  },
+  "navbar": {
+    "links": [
+      {
+        "label": "Integrations",
+        "href": "https://zerodrop.dev/integrations"
+      },
+      {
+        "label": "Pricing",
+        "href": "https://zerodrop.dev/pricing"
+      },
+      {
+        "label": "Blog",
+        "href": "https://zerodrop.dev/blog"
+      }
+    ],
+    "primary": {
+      "type": "button",
+      "label": "Get a free API key",
+      "href": "https://zerodrop.dev/keys"
+    }
+  },
   "navigation": {
     "tabs": [
       {
@@ -77,8 +85,56 @@
       }
     ]
   },
-  "footerSocials": {
-    "twitter": "https://x.com/zerodropdev",
-    "github": "https://github.com/zerodrop-dev"
+  "redirects": [
+    {
+      "source": "/api-reference/waitlist/join-the-workspaces-waitlist",
+      "destination": "/workspaces"
+    }
+  ],
+  "footer": {
+    "socials": {
+      "github": "https://github.com/zerodrop-dev",
+      "x": "https://x.com/zerodropdev"
+    },
+    "links": [
+      {
+        "header": "Product",
+        "items": [
+          { "label": "zerodrop.dev", "href": "https://zerodrop.dev" },
+          { "label": "Integrations", "href": "https://zerodrop.dev/integrations" },
+          { "label": "Pricing", "href": "https://zerodrop.dev/pricing" },
+          { "label": "Blog", "href": "https://zerodrop.dev/blog" },
+          { "label": "Status", "href": "https://zerodrop.instatus.com" }
+        ]
+      },
+      {
+        "header": "SDKs",
+        "items": [
+          { "label": "npm", "href": "https://www.npmjs.com/package/zerodrop-client" },
+          { "label": "PyPI", "href": "https://pypi.org/project/zerodrop/" },
+          { "label": "Go", "href": "https://pkg.go.dev/github.com/zerodrop-dev/zerodrop-go" },
+          { "label": "RubyGems", "href": "https://rubygems.org/gems/zerodrop" },
+          { "label": "Packagist", "href": "https://packagist.org/packages/zerodrop/zerodrop" },
+          { "label": "JitPack", "href": "https://jitpack.io/p/zerodrop-dev/zerodrop-java" }
+        ]
+      },
+      {
+        "header": "Agents",
+        "items": [
+          { "label": "AI agents guide", "href": "https://zerodrop.dev/docs/ai-agents" },
+          { "label": "MCP server", "href": "https://github.com/zerodrop-dev/zerodrop-mcp" }
+        ]
+      },
+      {
+        "header": "Company",
+        "items": [
+          { "label": "About", "href": "https://zerodrop.dev/about" },
+          { "label": "Contact", "href": "https://zerodrop.dev/contact" },
+          { "label": "Security", "href": "https://zerodrop.dev/security" },
+          { "label": "Privacy", "href": "https://zerodrop.dev/privacy" },
+          { "label": "Terms", "href": "https://zerodrop.dev/terms" }
+        ]
+      }
+    ]
   }
 }

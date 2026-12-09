@@ -162,50 +162,6 @@
           }
         }
       }
-    },
-    "/api/waitlist": {
-      "post": {
-        "summary": "Join the Workspaces waitlist",
-        "description": "Adds an email address to the Workspaces waitlist. You will be contacted when Workspaces launches.",
-        "operationId": "joinWaitlist",
-        "tags": ["Waitlist"],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "required": ["email"],
-                "properties": {
-                  "email": {
-                    "type": "string",
-                    "format": "email",
-                    "example": "developer@yourcompany.com"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Successfully added to waitlist",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "example": true
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
     }
   },
   "components": {
@@ -349,10 +305,6 @@
     {
       "name": "Inbox",
       "description": "Fetch and stream emails from disposable inboxes."
-    },
-    {
-      "name": "Waitlist",
-      "description": "Join the Workspaces waitlist."
     }
   ]
 }

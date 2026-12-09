@@ -1,0 +1,209 @@
+/* The docs site's own touches on Mintlify's "mint" theme, so it reads as part
+   of zerodrop.dev. docs.json sets the colours, the logo, the typeface and the
+   links in the top bar; this file does what docs.json can't. Mintlify adds
+   every .css file in this repository to every page.
+
+   The colours are zerodrop.dev's: ground #F4F5F1, ink #0C1410, text #2B3530,
+   green #00FF88, pine #0A6240; and for the dark mode, the colours of its dark
+   panels: ink as the ground, #18241D for surfaces, #EEF4EF and #9FB2A7 for
+   text. If Mintlify changes its page structure and a rule here stops matching,
+   the page falls back to the theme's own look with docs.json's colours. */
+
+/* The colours the rules below use, for the light mode and for the dark one.
+   Mintlify puts the class "dark" on <html> when the reader switches. */
+:root {
+  --zd-ink: #0c1410;
+  --zd-text: #2b3530;
+  --zd-quiet: #57625b;
+  --zd-field: #ffffff;
+  --zd-panel: #0c1410;
+}
+
+html.dark {
+  --zd-ink: #eef4ef;
+  --zd-text: #d3ddd6;
+  --zd-quiet: #9fb2a7;
+  --zd-field: #18241d;
+  --zd-panel: #18241d;
+}
+
+/* Typefaces, served from this repository (fonts/), so a reader's browser
+   never asks another site for them. docs.json names the first file too, but
+   as a single weight; this gives its whole range, 400 to 700. */
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("/fonts/InstrumentSans-latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Fragment Mono";
+  src: url("/fonts/FragmentMono-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Code is set in Fragment Mono. The theme reads its code typeface from this
+   variable. */
+html:root {
+  --font-paper-mono: "Fragment Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+::selection {
+  background: #00ff88;
+  color: #000000;
+}
+
+/* Titles and headings: medium weight, set tight, in ink */
+
+#page-title {
+  color: var(--zd-ink);
+  font-size: clamp(34px, 3.2vw, 46px);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+}
+
+#content h1,
+#content h2,
+#content h3,
+#content h4 {
+  color: var(--zd-ink);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+#content {
+  color: var(--zd-text);
+}
+
+/* The section's name above a title repeats what the sidebar shows. */
+[data-layout-item="page-header"] .eyebrow {
+  display: none;
+}
+
+/* The button in the top bar: the green pill from zerodrop.dev's header, with
+   dark words on it in both modes */
+
+#topbar-cta-button a > span:first-child {
+  border-radius: 999px;
+  background: #00ff88;
+}
+
+#topbar-cta-button a,
+#topbar-cta-button a span {
+  color: #0c1410;
+}
+
+#topbar-cta-button a {
+  padding-right: 16px;
+  padding-left: 16px;
+  font-weight: 600;
+}
+
+/* Its words say where it goes; the arrow beside them isn't needed. */
+#topbar-cta-button a svg {
+  display: none;
+}
+
+/* Search: a field lighter than the ground */
+
+#search-bar-entry {
+  border-radius: 999px;
+  background: var(--zd-field);
+}
+
+/* Code: an ink panel, and in the dark mode a panel a step lighter than the
+   ground. The theme sets its own near-black on the element itself, which only
+   !important can replace; in the dark mode it reads that colour from the
+   variable, so the variable is set too. */
+
+[data-component-part="code-block-root"] {
+  --shiki-dark-bg: var(--zd-panel) !important;
+  background-color: var(--zd-panel) !important;
+}
+
+.code-block,
+.code-block [data-component-part="code-block-root"] {
+  border-radius: 18px;
+}
+
+/* The fade under a code block's copy button takes its colour from two
+   variables set on the element itself; point both at the panel's colour. */
+[data-fade-overlay] {
+  --fade-color-light: var(--zd-panel) !important;
+  --fade-color-dark: var(--zd-panel) !important;
+}
+
+/* The API reference. Mintlify colours these parts itself: "Try it" gets the
+   site's button, and the small labels that were hard to read against their
+   backgrounds get darker text (lighter, on the dark example panel). The GET
+   badges are picked out by the theme's own colour classes, so a badge for
+   another method keeps the theme's colours. */
+
+.tryit-button {
+  border-radius: 999px;
+  background-color: #00ff88;
+  color: #0c1410;
+}
+
+.tryit-button svg {
+  background-color: #0c1410;
+}
+
+.method-pill[class*="2AB673"],
+.method-nav-pill > span[class*="2AB673"] {
+  color: #0c1410;
+}
+
+html:not(.dark) .method-pill.text-green-700,
+html:not(.dark) .method-nav-pill > .text-green-700 {
+  color: #0a6240;
+}
+
+html:not(.dark) [data-component-part="field-required-pill"] {
+  color: #a8261d;
+}
+
+[data-component-part="field-info-pill"] > .text-stone-400 {
+  color: var(--zd-quiet);
+}
+
+html:not(.dark) .code-group [aria-label="Select language"] .text-gray-500:not(:hover) {
+  color: #9fb2a7;
+}
+
+/* The endpoint's description inside the "Try it" panel */
+html:not(.dark) [aria-label="API playground"] .prose {
+  color: var(--zd-quiet);
+}
+
+/* Cards: white on the ground, without an outline; in the dark mode, the
+   panel colour */
+
+.card {
+  border-color: transparent;
+  border-radius: 20px;
+}
+
+html.dark .card {
+  background-color: var(--zd-panel);
+}
+
+/* Quiet text, set so it reads on the ground colour at 4.5:1 or better in both
+   modes: the list of a page's sections, the section's name in a phone's top
+   bar, the footer's links */
+
+[data-layout-item="toc-item-link"]:not([data-active="true"]),
+#navbar button > div > div > span,
+#footer a {
+  color: var(--zd-quiet);
+}
+
+[data-layout-item="toc-item-link"]:not([data-active="true"]):hover,
+#footer a:hover {
+  color: var(--zd-ink);
+}
