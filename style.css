@@ -173,6 +173,19 @@ html:not(.dark) .method-nav-pill > .text-green-700 {
   color: #0a6240;
 }
 
+/* The address beside a badge, on the page and again in "Try it". In the light
+   mode the theme sets its slashes and its copy icon in a pale grey, and a GET
+   address's {parameter} in a light green on a paler one: all near 2:1. The
+   slashes and the icon take the quiet grey, the parameter the site's pine. */
+html:not(.dark) .method-pill ~ [data-component-part="scroll-area"] .text-gray-400,
+html:not(.dark) .method-pill ~ button[aria-label="Copy"] .text-gray-400 {
+  color: var(--zd-quiet);
+}
+
+html:not(.dark) .method-pill ~ [data-component-part="scroll-area"] [class*="text-[#2AB673]"] {
+  color: #0a6240;
+}
+
 html:not(.dark) [data-component-part="field-required-pill"] {
   color: #a8261d;
 }
